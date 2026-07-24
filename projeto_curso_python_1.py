@@ -23,60 +23,57 @@ numero_saques = 0
 numero_depositos = 0
 extrato = []
 
-# def menu():
-#     print(menu)
-#     opcao = int(input("Qual operação deseja realizar? "))
     
-# def depositar():
-#     valor_deposito = int(input("Qual valor desej depositar? "))
-#     while valor_deposito <= 0:
-#             print("Digite um valor maior do que 0")
-#             valor_deposito = int(input("Qual valor desej depositar? "))
-#     saldo = saldo + valor_deposito
-#     numero_depositos = numero_depositos + 1
-#        ###### extrato.import(numero_depositos, valor_deposito )
-#     print("Valor depositado!")
+def depositar(valor):
+    while valor <= 0:
+        print("Digite um valor maior do que 0")
+        valor = int(input("Qual valor desej depositar? "))
+    global saldo
+    saldo = saldo + valor
+    extrato.append(f"deposito R$ {valor}")
+    print("Valor depositado!")
 
-#def sacar():
+def sacar(valor):
+    while valor > 500:
+        print("O limite maximo para saque é de R$ 500")
+        valor = int(input("Qual valor deseja sacar? "))
+    global saldo
+    while valor > saldo:
+        print("Não tem saldo suficiente")
+        valor = int(input("Qual valor deseja sacar? "))
+    global numero_saques
+    if numero_saques == 3:
+        print("Não foi possivel realizar o saque. Limite de saques diarios alcanzado.")
+    if numero_saques < 3:
+        saldo = saldo - valor
+        numero_saques = numero_saques + 1 
+        extrato.append(f"saque R$ {valor}")
+        print("Saque realizado com sucesso!")
 
-    
+def mostrar_extrato():
+    if len(extrato) == 0:
+        print("Não existem mopvimentações.")
+    else:
+        for i in extrato:
+                print(i)
+    print(f"Saldo atual: R$ {saldo}")
+
 
 while True:
     print(menu)
     opcao = int(input("Qual operação deseja realizar? "))
     if opcao == 1:
         valor_deposito = int(input("Qual valor deseja depositar? "))
-        while valor_deposito <= 0:
-            print("Digite um valor maior do que 0")
-            valor_deposito = int(input("Qual valor desej depositar? "))
-        saldo = saldo + valor_deposito
-        extrato.append(f"deposito R$ {valor_deposito}")
-        print("Valor depositado!")
+        depositar(valor_deposito)
+        
 
     if opcao == 2:
         valor_saque = int(input("Qual valor deseja sacar? "))
-        while valor_saque > 500:
-            print("O limite maximo para saque é de R$ 500")
-            valor_saque = int(input("Qual valor deseja sacar? "))
-        while valor_saque > saldo:
-            print("Não tem saldo suficiente")
-            valor_saque = int(input("Qual valor deseja sacar? "))
-        if numero_saques == 3:
-            print("Não foi possivel realizar o saque. Limite de saques diarios alcanzado.")
-        if numero_saques < 3:
-            saldo = saldo - valor_saque
-            numero_saques = numero_saques + 1 
-            extrato.append(f"saque R$ {valor_saque}")
-            print("Saque realizado com sucesso!")
+        sacar(valor_saque)
+       
             
-        
     if opcao == 3:
-        if len(extrato) == 0:
-            print("Não existem mopvimentações.")
-        else:
-            for i in extrato:
-                    print(i)
-        print(f"Saldo atual: R$ {saldo}")
+        mostrar_extrato()
     
     if opcao == 0:
         print("Obrigado por utilizar nosso serviço!")
